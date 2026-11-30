@@ -1,5 +1,6 @@
 // Subclasses Rain::Networking::Http specializations for
 // custom HTTP server.
+#include <filesystem>
 #include <rain.hpp>
 
 #include <../rain/build/version.hpp>
@@ -508,7 +509,9 @@ namespace Emilia::Http {
 		// with a trailing /.
 		std::filesystem::path path{
 			Server::STATIC_ROOT + "/" + target};
-		if (!std::filesystem::exists(path)) {
+		if (
+			!std::filesystem::exists(path) ||
+			std::filesystem::is_directory(path)) {
 			return {};
 		}
 		// All files under STATIC_ROOT are fair game.
