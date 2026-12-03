@@ -56,7 +56,7 @@ namespace Emilia::Http {
 		// <https://en.cppreference.com/w/cpp/regex/ecmascript>.
 		static std::string const hostRegex{
 			"(?:gilgamesh.cc|localhost|127\\.0\\.0\\.1|192.168."
-			"\\d+.\\d+|::1)(?::.*)"
+			"\\d+.\\d+|::1|152\\.42\\.140\\.161)(?::.*)"
 			"?"},
 			queryFragment{"(\\?[^#]*)?(#.*)?"};
 		static std::vector<Worker::RequestFilter> const filters{
